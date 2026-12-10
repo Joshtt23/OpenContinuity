@@ -1,4 +1,4 @@
-# Shared helpers for CustomOperator scripts. Windows PowerShell 5.1 compatible.
+# Shared helpers for OpenContinuity scripts. Windows PowerShell 5.1 compatible.
 Set-StrictMode -Version 2
 
 $script:RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)

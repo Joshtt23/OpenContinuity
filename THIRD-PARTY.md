@@ -1,6 +1,6 @@
 # Credits and third-party projects
 
-CustomOperator builds on other people's work. This page credits every project the repo includes, installs, adapts, or relies on in its research. None of these projects is covered by this repository's MIT license; each keeps its own. If we've missed or misdescribed your project, please open an issue.
+OpenContinuity builds on other people's work. This page credits every project the repo includes, installs, adapts, or relies on in its research. None of these projects is covered by this repository's MIT license; each keeps its own. If we've missed or misdescribed your project, please open an issue.
 
 Licenses are as stated by each project when we checked (2026-11 to 2026-12). Check the upstream repository for the current terms.
 

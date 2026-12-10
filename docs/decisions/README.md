@@ -8,4 +8,4 @@
 | [0004](0004-telecom-first.md) | Native-integration work starts with a managed ConnectionService (FaceTime audio) | Accepted |
 | [0005](0005-wacos-reference-submodule.md) | WacOS (Mac-like Windows shell) tracked as a read-and-build reference submodule; no code reuse (source-available license) | Accepted (updated 2026-12-10: upstream moved) |
 | [0006](0006-fold-pc-companion.md) | Fold-PC continuity on our own companion pair (Android app + PC tray) over LAN WebSocket/TLS with QR pairing; Microsoft features kept where they work | Accepted |
-| [0007](0007-customoperator-public-repo.md) | One public, general repo (CustomOperator, MIT); personal material in git-ignored `personal/`; runtime names keep `CustomGalaxy` | Accepted |
+| [0007](0007-opencontinuity-public-repo.md) | One public, general repo (OpenContinuity, MIT); personal material in git-ignored `personal/`; runtime names keep `CustomGalaxy` | Accepted |

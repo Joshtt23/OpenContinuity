@@ -1,4 +1,4 @@
-# CustomOperator
+# OpenContinuity
 
 Research tooling and working prototypes for making a **Windows 11 PC and a Samsung Galaxy phone work together** the way a Mac and an iPhone do. It also tracks research into Apple interoperability (iMessage, FaceTime, Find My) from Android and Windows.
 
@@ -27,8 +27,8 @@ What works today, and how well it was tested: **[docs/STATUS.md](docs/STATUS.md)
 On any Windows 11 PC (Windows PowerShell 5.1 is enough):
 
 ```powershell
-git clone --recurse-submodules https://github.com/Joshtt23/CustomOperator.git
-cd CustomOperator
+git clone --recurse-submodules https://github.com/Joshtt23/OpenContinuity.git
+cd OpenContinuity
 
 # Android toolchain, user scope, no admin, idempotent: SDK, adb, emulator image, scrcpy, JADX
 .\scripts\bootstrap.ps1 -AcceptSdkLicenses

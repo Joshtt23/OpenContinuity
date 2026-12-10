@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Idempotent, user-scope Android toolchain bootstrap for CustomOperator.
+  Idempotent, user-scope Android toolchain bootstrap for OpenContinuity.
 
 .DESCRIPTION
   Installs (only if missing):

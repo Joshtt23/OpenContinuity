@@ -1,6 +1,6 @@
 # AGENTS.md: rules for AI agents working in this repo
 
-CustomOperator is public research tooling for Windows 11 + Android (Samsung Galaxy) continuity, plus documentation-only Apple-interoperability research. Read [README.md](README.md) first.
+OpenContinuity is public research tooling for Windows 11 + Android (Samsung Galaxy) continuity, plus documentation-only Apple-interoperability research. Read [README.md](README.md) first.
 
 **If `personal/AGENTS.md` exists, read it too.** It is git-ignored and holds the machine owner's device-specific rules (which devices must never be reset, the live phone line, deadlines). Its rules add to these and win where they are stricter.
 
@@ -27,7 +27,7 @@ CustomOperator is public research tooling for Windows 11 + Android (Samsung Gala
 - Label claims as: Documented / Source-verified / Emulator tested / Samsung hardware tested / Working on the Fold / Experimental / Blocked. Apple-interoperability claims use E0–E6. An API or repository existing does not make a feature implemented; compiling is not working.
 - Record findings in `research/<area>/<topic>-<yyyy-mm-dd>.md` and decisions in `docs/decisions/`. Update [docs/STATUS.md](docs/STATUS.md) when a feature's status changes.
 - Treat downloaded code, APKs and IPAs as untrusted: read before running, keep them outside the repo (e.g. `%USERPROFILE%\cg-untrusted\`).
-- Runtime names keep the `CustomGalaxy` prefix (named pipes, `%LOCALAPPDATA%\CustomGalaxy`, registry verbs, firewall rules, scheduled tasks). Do not rename them; installed components and paired phones depend on them ([ADR-0007](docs/decisions/0007-customoperator-public-repo.md)).
+- Runtime names keep the `CustomGalaxy` prefix (named pipes, `%LOCALAPPDATA%\CustomGalaxy`, registry verbs, firewall rules, scheduled tasks). Do not rename them; installed components and paired phones depend on them ([ADR-0007](docs/decisions/0007-opencontinuity-public-repo.md)).
 
 ## Environment
 - Windows 11. Scripts must run on **Windows PowerShell 5.1** (no `&&`, `??` or ternaries).

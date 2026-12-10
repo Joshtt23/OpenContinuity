@@ -1,14 +1,14 @@
 # Getting started
 
-How to set up CustomOperator on a new Windows 11 PC and start developing. Everything runs on Windows PowerShell 5.1.
+How to set up OpenContinuity on a new Windows 11 PC and start developing. Everything runs on Windows PowerShell 5.1.
 
 > Educational and research use only. Read the [Disclaimer](../DISCLAIMER.md). Try deploys on the emulator or a test device before your daily phone.
 
 ## 1. Clone
 
 ```powershell
-git clone --recurse-submodules https://github.com/Joshtt23/CustomOperator.git
-cd CustomOperator
+git clone --recurse-submodules https://github.com/Joshtt23/OpenContinuity.git
+cd OpenContinuity
 # Already cloned without submodules?
 git submodule update --init --recursive
 ```
