@@ -1,0 +1,16 @@
+{
+  "name": "communication",
+  "description": "Keep native SMS/MMS/RCS intact; Google Messages as default SMS app for best RCS with iPhones (iOS 18+).",
+  "settings": [],
+  "commands": [
+    { "id": "default-sms-google-messages", "apply": "cmd role add-role-holder android.app.role.SMS com.google.android.apps.messaging", "revert": "cmd role add-role-holder android.app.role.SMS com.samsung.android.messaging", "check": "cmd role get-role-holders android.app.role.SMS", "expect": "com.google.android.apps.messaging", "appliesTo": ["samsung"], "purpose": "Google Messages handles SMS/MMS/RCS (it gets RCS features first)", "confidence": "community", "source": "AOSP RoleManager shell command; confirm One UI accepts shell role changes" }
+  ],
+  "packages": [
+    { "package": "com.google.android.apps.messaging", "store": "play", "purpose": "Google Messages" },
+    { "package": "com.google.android.apps.tachyon", "store": "play", "purpose": "Google Meet - video fallback with iPhone users" }
+  ],
+  "manual": [
+    { "id": "rcs", "instruction": "Google Messages > Settings > RCS chats: on; confirm status 'Connected' on your carrier line. Test with an iPhone on iOS 18+ (HD media, typing indicators, reactions)." },
+    { "id": "imessage-deregistration", "instruction": "Do NOT deregister iMessage until docs/migration-checklist.md says so - the choice depends on whether OpenBubbles phone-number registration is pursued." }
+  ]
+}

@@ -1,0 +1,7 @@
+# build outputs (build.ps1 / Visual Studio)
+bin/
+obj/
+x64/
+.vs/
+*.user
+*.aps

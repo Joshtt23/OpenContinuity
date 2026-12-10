@@ -1,0 +1,16 @@
+{
+  "name": "android-base",
+  "description": "AOSP-documented settings that behave the same on stock Android and One UI. Safe baseline for every device.",
+  "settings": [
+    { "namespace": "system", "key": "screen_off_timeout", "value": "60000", "purpose": "1 min auto-lock (iPhone default is 30s; 1 min is gentler on a foldable)", "confidence": "documented", "source": "Settings.System.SCREEN_OFF_TIMEOUT" },
+    { "namespace": "system", "key": "sound_effects_enabled", "value": "0", "purpose": "No touch sounds (iOS has none)", "confidence": "documented", "source": "Settings.System.SOUND_EFFECTS_ENABLED" },
+    { "namespace": "system", "key": "haptic_feedback_enabled", "value": "1", "purpose": "System haptics on", "confidence": "documented", "source": "Settings.System.HAPTIC_FEEDBACK_ENABLED" },
+    { "namespace": "global", "key": "heads_up_notifications_enabled", "value": "1", "purpose": "Banner notifications", "confidence": "documented", "source": "AOSP Settings.Global; Pearity" },
+    { "namespace": "secure", "key": "lock_screen_show_notifications", "value": "1", "purpose": "Notifications on lock screen", "confidence": "source-verified", "source": "AOSP Settings.Secure" },
+    { "namespace": "secure", "key": "lock_screen_allow_private_notifications", "value": "0", "purpose": "Hide notification content until unlocked (iOS 'Show Previews: When Unlocked')", "confidence": "source-verified", "source": "AOSP Settings.Secure" },
+    { "namespace": "secure", "key": "lock_screen_power_button_instantly_locks", "value": "1", "purpose": "Side key locks immediately", "confidence": "source-verified", "source": "AOSP Settings.Secure" }
+  ],
+  "manual": [
+    { "id": "screen-lock", "instruction": "Set PIN/biometrics in Settings > Security and privacy. Never scripted (credential)." }
+  ]
+}

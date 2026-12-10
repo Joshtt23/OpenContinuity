@@ -1,0 +1,56 @@
+# --- Personal, never published (see docs/decisions/0007) ---
+personal/
+# Device dumps and evidence can contain identifiers (android_id, BT/Wi-Fi addresses, account hints)
+backups/
+device-inventory/**/*
+!device-inventory/**/
+!device-inventory/**/.gitkeep
+tests/results/*
+!tests/results/.gitkeep
+evidence-raw/
+*.pcap
+*.pcapng
+*.log
+
+# --- Secrets ---
+.env
+*.env
+.env.*
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.keystore
+*.jks
+local.properties
+hwinfo*
+*validation*.bin
+anisette*/
+
+# --- Binaries and downloads (untrusted or large) ---
+*.apk
+*.ipa
+*.aab
+cg-untrusted/
+
+# --- Build output ---
+build/
+bin/
+obj/
+target/
+.gradle/
+.kotlin/
+node_modules/
+__pycache__/
+*.user
+
+# --- Editors / OS ---
+.idea/
+*.iml
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

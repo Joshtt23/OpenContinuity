@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 17: reaching the PC on the home network -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <!-- connectedDevice foreground service (CHANGE_NETWORK_STATE is its prerequisite permission) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Phone in WacOS: call state, Answer/Decline from the PC (TelecomManager), caller photo fallback, PC Live Updates.
+         Phone in WacOS itself deliberately does not use READ_CALL_LOG, the call-screening role, QUERY_ALL_PACKAGES,
+         SYSTEM_ALERT_WINDOW or SEND_SMS (SYSTEM_ALERT_WINDOW below belongs to Handoff/camera). -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Desk mode (item #6): own a Do Not Disturb rule (the owner grants access in Settings) -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- Handoff (item H): optional, granted by the owner in Settings; only lets links from the PC open from the
+         background (the app draws no overlays). Without it, links arrive as a notification. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- camera for the PC (Take Photo, webcam): camera foreground type while a webcam session runs in the background,
+         "Display over other apps" so the camera screen can open from the service, wake lock for screen-off webcam -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- PC camera request on a dark/locked phone: full-screen intent if Android lets us (canUseFullScreenIntent),
+         else a short screen wake lock (ACQUIRE_CAUSES_WAKEUP; TURN_SCREEN_ON is the Android 14+ app-op for it) -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.TURN_SCREEN_ON" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <queries>
+        <!-- Phone in WacOS: apps whose notifications it reads (labels and icons need package visibility) -->
+        <package android:name="com.samsung.android.incallui" />
+        <package android:name="com.samsung.android.dialer" />
+        <package android:name="com.google.android.dialer" />
+        <package android:name="com.samsung.android.messaging" />
+        <package android:name="com.google.android.apps.messaging" />
+        <package android:name="com.google.android.apps.maps" />
+        <package android:name="com.sec.android.app.clockpackage" />
+        <package android:name="dev.galaxypersonal.mrr" />
+        <!-- Fold Display: is Artemis (Moonlight fork) installed, and is its ShortcutTrampoline still exported -->
+        <package android:name="com.limelight.noir" />
+        <!-- Item #11 Universal remote: app names of media players (MediaBrowserService apps) for the PC's menu -->
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Companion">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- the pairing link FoldLink shows as a QR code (also: adb shell am start -d 'cgfold://pair?...') -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="cgfold" android:host="pair" />
+            </intent-filter>
+        </activity>
+
+        <!-- Control Deck: handles fold/unfold and rotation itself so the deck keeps its state -->
+        <activity
+            android:name=".deck.DeckActivity"
+            android:exported="false"
+            android:label="Control Deck"
+            android:resizeableActivity="true"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|density|keyboard|keyboardHidden|navigation" />
+
+        <service
+            android:name=".LinkService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice|camera" />
+
+        <activity
+            android:name=".CameraActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|density|keyboardHidden"
+            android:theme="@style/Theme.Companion.Camera" />
+
+        <receiver
+            android:name=".StartReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".RingStopReceiver"
+            android:exported="false" />
+
+        <!-- Phone in WacOS: calls, texts and live activities from notifications (Settings > Notification access) -->
+        <service
+            android:name=".PhoneListener"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <!-- Desk mode (item #6): heartbeat watchdog, undo after reboot/update, the zen rule's configuration activity -->
+        <receiver
+            android:name=".DeskWatchdogReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".DeskRestartReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name=".DeskRuleActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.app.action.AUTOMATIC_ZEN_RULE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.zen.automatic.ruleType"
+                android:value="At the desk" />
+        </activity>
+        <!-- Item #11 Universal remote: notification access (= media session access), PC-media actions, PC Media panel -->
+        <service
+            android:name=".MediaListener"
+            android:exported="true"
+            android:label="Companion: media control"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name=".MediaActionReceiver"
+            android:exported="false" />
+        <activity
+            android:name=".PcMediaActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:label="PC Media"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Companion.MediaPanel" />
+        <!-- Send to Fold (#15) + Handoff (H): file transfers (Cancel on the progress notification) -->
+        <receiver
+            android:name=".TransferCancelReceiver"
+            android:exported="false" />
+        <!-- Handoff (H): share sheet "Continue on PC"; the service keeps the shared files' read grants while sending -->
+        <activity
+            android:name=".ContinueOnPcActivity"
+            android:exported="true"
+            android:label="Continue on PC"
+            android:theme="@style/Theme.Companion.Translucent"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".HandoffService"
+            android:exported="false" />
+        <receiver
+            android:name=".CameraStopReceiver"
+            android:exported="false" />
+
+        <!-- Fold Display: the tap on the "use the Fold as a display" notification (rechecks for a call, then opens Artemis) -->
+        <activity
+            android:name=".DisplayTapActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <!-- Cancel / swipe-away of the Live Updates mirrored from the PC -->
+        <receiver
+            android:name=".PcLiveReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

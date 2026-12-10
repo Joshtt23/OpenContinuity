@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Headless checks of the Control Deck pure logic; never sends input. Run: dotnet run (project desktop/foldlink/DeckSelfTest) -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\FoldLink\DeckInput.cs" />
+    <Compile Include="..\FoldLink\DeckProtocol.cs" />
+    <Compile Include="..\FoldLink\DeckCatalogue.cs" />
+    <Compile Include="..\FoldLink\DeckWacOS.cs" />
+  </ItemGroup>
+</Project>

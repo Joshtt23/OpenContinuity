@@ -1,0 +1,19 @@
+{
+  "name": "tablet-trial",
+  "description": "Small subset for validating Samsung keys on the Tab S9 FE: gestures, animations, haptics, raise-to-wake. Leaves screen timeout, lock-screen privacy and dark mode alone.",
+  "settings": [
+    { "namespace": "global", "key": "navigation_bar_gesture_while_hidden", "value": "1", "appliesTo": ["samsung"], "purpose": "Hides the 3 buttons. NOT sufficient alone: see command gesture-navigation", "confidence": "samsung-verified", "source": "Tab S9 FE One UI 8.5 2026-11-30: ADB write hides buttons but does not enable gestures (research/samsung-one-ui/discovered-keys.md)" },
+    { "namespace": "global", "key": "window_animation_scale", "value": "0.75", "purpose": "Snappier window animations", "confidence": "documented", "source": "Settings.Global" },
+    { "namespace": "global", "key": "transition_animation_scale", "value": "0.75", "purpose": "Snappier transitions", "confidence": "documented", "source": "Settings.Global" },
+    { "namespace": "global", "key": "animator_duration_scale", "value": "0.75", "purpose": "Snappier in-app animators", "confidence": "documented", "source": "Settings.Global" },
+    { "namespace": "system", "key": "haptic_feedback_enabled", "value": "1", "purpose": "Touch haptics", "confidence": "documented", "source": "Settings.System" },
+    { "namespace": "secure", "key": "doze_pulse_on_pick_up", "value": "1", "appliesTo": ["emulator", "other"], "purpose": "Raise to wake", "confidence": "source-verified", "source": "AOSP Settings.Secure" },
+    { "namespace": "system", "key": "lift_to_wake", "value": "1", "appliesTo": ["samsung"], "purpose": "Lift to wake (Samsung key; AOSP doze_pulse_on_pick_up is ignored on One UI)", "confidence": "samsung-verified", "source": "Tab S9 FE One UI 8.5 2026-11-30: ADB write, owner confirmed lift-to-wake works" }
+  ],
+  "commands": [
+    { "id": "gesture-navigation", "appliesTo": ["samsung"], "apply": "cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural", "revert": "cmd overlay disable com.android.internal.systemui.navbar.gestural", "check": "settings get secure navigation_mode", "expect": "^2$", "stateKeys": [ { "namespace": "global", "key": "navigation_bar_gesture_while_hidden" }, { "namespace": "secure", "key": "back_gesture_inset_scale_left" }, { "namespace": "secure", "key": "back_gesture_inset_scale_right" } ], "purpose": "Real swipe-gesture mode (see discovered-keys.md recipe)", "confidence": "community", "source": "Settings diff on Tab S9 FE 2026-11-30" }
+  ]
+}
+
+
+

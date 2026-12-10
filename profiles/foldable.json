@@ -1,0 +1,11 @@
+{
+  "name": "foldable",
+  "description": "Preserve and tune foldable multitasking: taskbar, split screen, pop-up view, cover<->main app continuity.",
+  "settings": [],
+  "manual": [
+    { "id": "taskbar", "appliesTo": ["fold"], "instruction": "Settings > Display > Taskbar: on; 'Show recent apps' on." },
+    { "id": "continue-on-cover", "appliesTo": ["fold"], "instruction": "Settings > Display > Apps on cover screen: allow the apps you use one-handed (Messages, Maps, ChatGPT, Claude) to continue when folded." },
+    { "id": "multistar", "appliesTo": ["fold"], "instruction": "Good Lock > MultiStar > I love Galaxy Foldable: allow all apps in multi window; save app pairs (e.g. Termux + Chrome, Claude + Windows App)." },
+    { "id": "labs", "appliesTo": ["fold"], "instruction": "Settings > Advanced features > Labs: Multi window for all apps on." }
+  ]
+}

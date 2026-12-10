@@ -1,0 +1,15 @@
+{
+  "name": "development",
+  "description": "Developer conveniences. Kept minimal on the daily driver; developer options are enabled by hand (tap Build number 7 times).",
+  "settings": [
+    { "namespace": "global", "key": "stay_on_while_plugged_in", "value": "0", "appliesTo": ["fold"], "purpose": "Explicitly off on the daily driver (battery / burn-in)", "confidence": "documented", "source": "Settings.Global.STAY_ON_WHILE_PLUGGED_IN" },
+    { "namespace": "global", "key": "stay_on_while_plugged_in", "value": "3", "appliesTo": ["emulator", "tablet"], "purpose": "Keep test devices awake on power", "confidence": "documented", "source": "Settings.Global.STAY_ON_WHILE_PLUGGED_IN" }
+  ],
+  "packages": [
+    { "package": "moe.shizuku.privileged.api", "store": "play", "purpose": "Shizuku - shell-level API access without root (needed only for advanced research profiles)" }
+  ],
+  "manual": [
+    { "id": "wireless-debugging", "instruction": "Developer options > Wireless debugging: 'adb pair <ip>:<port>' from the desktop. Revoke USB debugging authorizations when not developing." },
+    { "id": "auto-blocker", "appliesTo": ["samsung"], "instruction": "Auto Blocker blocks USB commands and sideloading. Turn it off only for development sessions, then back on." }
+  ]
+}

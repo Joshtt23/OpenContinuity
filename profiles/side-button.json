@@ -1,0 +1,54 @@
+{
+  "name": "side-button",
+  "description": "iPhone-style side button: double press opens Wallet (Samsung Wallet). Samsung's Settings picker hides Wallet from the app list, so the same global keys the picker writes are set directly.",
+  "commands": [
+    {
+      "id": "double-press-wallet",
+      "appliesTo": [
+        "samsung"
+      ],
+      "apply": "settings put global function_key_config_doublepress 1; settings put global function_key_config_doublepress_type 2; settings put global function_key_config_doublepress_selected_item key_apps; settings put global function_key_config_doublepress_value com.samsung.android.spay/.ui.SpayMainActivity; settings put global function_key_config_doublepress_app_action com.samsung.android.spay/.ui.SpayMainActivity; settings put global function_key_config_doublepress_intent '{\\\"intentUri\\\":\\\"intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=com.samsung.android.spay/.ui.SpayMainActivity;end\\\",\\\"type\\\":1}'",
+      "revert": "true",
+      "check": "settings get global function_key_config_doublepress_value",
+      "expect": "^com\\.samsung\\.android\\.spay/",
+      "stateKeys": [
+        {
+          "namespace": "global",
+          "key": "function_key_config_doublepress"
+        },
+        {
+          "namespace": "global",
+          "key": "function_key_config_doublepress_type"
+        },
+        {
+          "namespace": "global",
+          "key": "function_key_config_doublepress_selected_item"
+        },
+        {
+          "namespace": "global",
+          "key": "function_key_config_doublepress_value"
+        },
+        {
+          "namespace": "global",
+          "key": "function_key_config_doublepress_app_action"
+        },
+        {
+          "namespace": "global",
+          "key": "function_key_config_doublepress_intent"
+        }
+      ],
+      "purpose": "Double press side button opens Samsung Wallet, like double-click for Apple Pay",
+      "confidence": "blocked",
+      "source": "BLOCKED 2026-12-02 (Fold8 Ultra, One UI 9.0): deploy ran the settings put chain, but the settings history shows no shell write and the values stayed on the Settings-chosen app. Samsung Wallet is also hidden from Settings > Side button > Double press > Apps. Use Good Lock RegiStar (side key actions) or Wallet's own swipe-up Quick access instead. Keys observed 2026-12-02 on Fold8 Ultra One UI 9.0 after choosing an app in Settings > Advanced features > Side button > Double press (Settings wrote type=2, value/app_action=component, intent JSON, selected_item=key_apps). Samsung Wallet is excluded from that picker; setting the component directly is the experiment."
+    }
+  ],
+  "manual": [
+    {
+      "id": "double-press-wallet-routine",
+      "appliesTo": [
+        "samsung"
+      ],
+      "instruction": "Side button double press -> Wallet (working on the Fold 2026-12-02): Modes and Routines -> Routines -> + -> If: Start manually -> Then: Apps -> Open an app or do an app action -> Wallet -> Open Wallet -> Save as 'Wallet'. Then Settings -> Advanced features -> Side button -> Double press -> Modes and Routines -> pick 'Wallet'. (Settings then stores type=2, selected_item=key_modes_and_routines, intent ACTION_TOGGLE_MANUAL_ROUTINE with the routine uuid.) Good Lock RegiStar only offers press-and-hold and Back-Tap, so it was uninstalled."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "samsung-one-ui",
+  "description": "Samsung-private keys. Applies only to Samsung devices. All community-sourced: validate on the tablet / Remote Test Lab before trusting on the Fold.",
+  "settings": [
+    { "namespace": "secure", "key": "refresh_rate_mode", "value": "1", "appliesTo": ["samsung"], "purpose": "Motion smoothness: Adaptive (up to 120 Hz)", "confidence": "community", "source": "XDA, SammyPolice - value mapping varies by device" },
+    { "namespace": "global", "key": "function_key_config_longpress_type", "value": "2", "appliesTo": ["samsung"], "purpose": "Side key press-and-hold -> 'AI agent app' (One UI 8.5: type 2 + function_key_config_longpress_value/_intent). Which app is chosen is set in the UI; see ai-assistants", "confidence": "unverified", "source": "Observed on Tab S9 FE One UI 8.5: type=2, value=aiAgentApp/aiAgentApp, selected_item=long_press_ai_agent_app (2026-11-30). Older SOTI report said 1=power menu" }
+  ],
+  "packages": [
+    { "package": "com.samsung.android.goodlock", "store": "galaxy", "appliesTo": ["samsung"], "purpose": "Good Lock (modules are installed from inside it)" }
+  ],
+  "manual": [
+    { "id": "goodlock-modules", "appliesTo": ["samsung"], "instruction": "Install Good Lock modules: Home Up, Theme Park, LockStar, QuickStar, NavStar, NotiStar, MultiStar, RegiStar, Keys Cafe, Sound Assistant, One Hand Operation+." },
+    { "id": "homeup-backup", "appliesTo": ["samsung"], "instruction": "Home Up > Backup and restore: export after configuring and copy the file into backups/ (not git). Known One UI 9 bug: restore fails if folder labels use custom colours." }
+  ]
+}

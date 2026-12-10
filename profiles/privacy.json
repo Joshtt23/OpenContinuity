@@ -1,0 +1,12 @@
+{
+  "name": "privacy",
+  "description": "Privacy and anti-theft defaults. Nothing here disables Knox, Secure Folder or Samsung security features.",
+  "settings": [
+    { "namespace": "secure", "key": "lock_screen_allow_private_notifications", "value": "0", "purpose": "Hide sensitive notification content on the lock screen", "confidence": "source-verified", "source": "AOSP Settings.Secure" }
+  ],
+  "manual": [
+    { "id": "auto-blocker", "appliesTo": ["samsung"], "instruction": "Keep Auto Blocker ON on the daily driver except during development sessions." },
+    { "id": "find", "appliesTo": ["samsung"], "instruction": "Samsung Find and Google Find Hub: both on, offline finding on." },
+    { "id": "theft-protection", "instruction": "Google Theft protection: Theft Detection Lock and Identity Check on (the Android equivalent of Stolen Device Protection)." }
+  ]
+}

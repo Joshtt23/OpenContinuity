@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Companion" parent="android:Theme.Material.NoActionBar" />
+    <!-- Handoff: "Continue on PC" share target shows nothing but a toast -->
+    <style name="Theme.Companion.Translucent" parent="android:Theme.Translucent.NoTitleBar" />
+    <style name="Theme.Companion.Camera">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

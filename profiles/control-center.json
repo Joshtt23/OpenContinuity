@@ -1,0 +1,18 @@
+{
+  "name": "control-center",
+  "description": "iOS Control Center ordering for the One UI quick panel. Tile set is unchanged (nothing removed), only reordered: iOS-style toggles first, Samsung ecosystem tiles after.",
+  "commands": [
+    {
+      "id": "qs-tile-order",
+      "appliesTo": ["samsung"],
+      "apply": "settings put secure sysui_qs_tiles 'Wifi,Bluetooth,AirplaneMode,RotationLock,Dnd,UiModeNight,custom(com.samsung.android.app.smartcapture/com.samsung.android.app.screenrecorder.view.RecordScreenTile),custom(com.sec.android.app.camera/.service.QrTileService),Location,custom(com.samsung.android.lool/com.samsung.android.sm.battery.ui.mode.BatteryModeTile),BlueLightFilter,SoundMode,custom(com.samsung.android.smartmirroring/.tile.SmartMirroringTile),custom(com.samsung.android.mdx/.windowslink.tileservice.SeYourPhoneTileService),custom(com.samsung.android.app.sharelive/.presentation.quickpanel.DeviceVisibilityTileService),custom(com.sec.android.app.launcher/com.honeyspace.dexservice.DesktopModeTile),custom(com.samsung.android.mdecservice/com.samsung.android.cmcsettings.UI.qstiles.MdecServiceTiles),custom(com.samsung.android.secondscreen/.tile.ScreenSharingTile),custom(com.samsung.android.inputshare/.settings.MCTileService),custom(com.sec.android.app.soundalive/.DolbyTile),custom(com.samsung.android.app.routines/.LifestyleModeTile),custom(com.samsung.android.hwresourceshare/.setting.CameraShareSettingTile),custom(com.samsung.knox.securefolder/.switcher.SecureFolderTile),custom(com.android.settings/com.samsung.android.settings.bluetooth.audiobroadcast.SecAuracastTile),custom(com.samsung.android.mydevice/.quicksettings.MyDeviceTileService),DeviceControl'",
+      "revert": "true",
+      "check": "settings get secure sysui_qs_tiles",
+      "expect": "^Wifi,Bluetooth,AirplaneMode,RotationLock,Dnd,UiModeNight",
+      "stateKeys": [ { "namespace": "secure", "key": "sysui_qs_tiles" } ],
+      "purpose": "Reorder quick-panel toggles like iOS Control Center (connectivity, airplane, rotation lock, Focus, dark mode, screen recording, code scanner first)",
+      "confidence": "blocked",
+      "source": "BLOCKED 2026-12-01: SystemUI rewrites secure/sysui_qs_tiles within ~6 ms of an external write (logcat: PUT by com.android.shell then by com.android.systemui). Reorder via the quick-panel pencil editor instead. Tile list read from Tab S9 FE One UI 8.5 (secure sysui_qs_tiles) 2026-12-01. Fold tile ids differ (phone has Flashlight, MobileData, Hotspot) - regenerate from the Fold's own list before applying there"
+    }
+  ]
+}

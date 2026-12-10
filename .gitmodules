@@ -1,0 +1,7 @@
+[submodule "apps/wow-forever"]
+	path = apps/wow-forever
+	url = https://github.com/jaredgei/wow-forever-android
+[submodule "desktop/wacos"]
+	path = desktop/wacos
+	url = https://github.com/renzyxreal/WacOS
+	shallow = true

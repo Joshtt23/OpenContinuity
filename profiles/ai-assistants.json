@@ -1,0 +1,19 @@
+{
+  "name": "ai-assistants",
+  "description": "Personal agents on the hardware entry points while keeping Galaxy AI. See research/ai-assistants/assistant-integration-2026-11.md.",
+  "settings": [],
+  "commands": [
+    { "id": "assistant-role-chatgpt", "apply": "cmd role add-role-holder android.app.role.ASSISTANT com.openai.chatgpt", "revert": "cmd role add-role-holder android.app.role.ASSISTANT com.google.android.googlequicksearchbox", "check": "cmd role get-role-holders android.app.role.ASSISTANT", "expect": "com.openai.chatgpt", "purpose": "ChatGPT voice overlay on side-key press-and-hold (side key must be set to Digital assistant)", "confidence": "unverified", "source": "Role is user-selectable in Settings; shell add-role-holder must be confirmed on One UI 9" }
+  ],
+  "packages": [
+    { "package": "com.openai.chatgpt", "store": "play", "purpose": "ChatGPT (the Jarvis dot is in the Dot tab)" },
+    { "package": "com.anthropic.claude", "store": "play", "purpose": "Claude" },
+    { "package": "com.google.android.apps.bard", "store": "play", "purpose": "Gemini" }
+  ],
+  "manual": [
+    { "id": "side-key", "appliesTo": ["samsung"], "instruction": "Settings > Advanced features > Side button: Press and hold = Digital assistant (ChatGPT); Double press = Open app > Claude." },
+    { "id": "registar", "appliesTo": ["samsung"], "instruction": "Good Lock > RegiStar > Back tap: double tap = ChatGPT (then Dot tab > Jarvis). No direct Jarvis deep link is documented." },
+    { "id": "duet", "instruction": "Claude Duet is a US-waitlist research preview for Pro/Max/Ultra plans. Check whether your plan is eligible before planning around it." },
+    { "id": "recheck-after-updates", "instruction": "Assistant role is reported to reset after Claude app updates: re-run verify.ps1 -Profile ai-assistants periodically." }
+  ]
+}

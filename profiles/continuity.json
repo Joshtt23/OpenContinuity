@@ -1,0 +1,21 @@
+{
+  "name": "continuity",
+  "description": "Windows + Galaxy tablet continuity. Most toggles have no confirmed settings key, so they are manual until discovered with diff-settings.ps1.",
+  "settings": [
+    { "namespace": "system", "key": "mcf_continuity", "value": "1", "appliesTo": ["samsung"], "purpose": "Continue apps on other devices", "confidence": "community", "source": "XDA optimization guide (reported to reset itself)" }
+  ],
+  "packages": [
+    { "package": "com.microsoft.appmanager", "store": "play", "purpose": "Link to Windows (normally preinstalled on Galaxy)" },
+    { "package": "org.localsend.localsend_app", "store": "play", "purpose": "LocalSend - Mac / any-OS file transfer fallback" },
+    { "package": "com.tailscale.ipn", "store": "play", "purpose": "Tailscale" },
+    { "package": "com.microsoft.rdc.androidx", "store": "play", "purpose": "Windows App (Remote Desktop)" }
+  ],
+  "manual": [
+    { "id": "link-to-windows", "appliesTo": ["samsung"], "instruction": "Settings > Connected devices > Link to Windows: pair with the desktop AND the Surface (Phone Link on each PC). Enable clipboard sync, Apps, Recent photos, Messages, Calls." },
+    { "id": "call-text-other-devices", "appliesTo": ["samsung"], "instruction": "Settings > Connected devices > Call and text on other devices (tablet). Same Samsung account; carrier support varies - test on AT&T." },
+    { "id": "quick-share", "appliesTo": ["samsung"], "instruction": "Quick Share: 'Contacts only' by default; install Quick Share for Windows on both PCs." },
+    { "id": "second-screen", "appliesTo": ["samsung"], "instruction": "Tablet: Second Screen to use it as a wireless display for a PC; Multi control (keyboard/mouse sharing) officially pairs with Galaxy Book PCs - test with the Surface." },
+    { "id": "termux", "instruction": "Install Termux from F-Droid or its GitHub releases (the Play build lags). Verify the signing source before installing." },
+    { "id": "file-explorer", "instruction": "Windows: Settings > Bluetooth and devices > Mobile devices > 'Show my mobile device in File Explorer'." }
+  ]
+}

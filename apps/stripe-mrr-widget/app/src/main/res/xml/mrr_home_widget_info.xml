@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen variant. Samsung reclassifies the lock widget (mrr_widget_info, with Samsung targetHost attrs) to
+     category 8192 = lock-screen only, which removes it from the home picker; this plain provider fills that gap. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/widget_mrr_chart"
+    android:minWidth="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:minHeight="110dp"
+    android:previewLayout="@layout/widget_mrr_chart"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

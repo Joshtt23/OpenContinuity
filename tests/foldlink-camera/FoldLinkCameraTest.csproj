@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Headless self-test of the camera feature: FoldLink's CameraFeature + LinkServer on a test port/pipe names/data dir,
+       a fake phone over the real TLS WebSocket, FoldImport's pipe client, a fake webcam media source, Placement. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>FoldLinkCameraTest</AssemblyName>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\desktop\foldlink\FoldLink\FoldLink.csproj" />
+    <ProjectReference Include="..\..\desktop\import-from-fold\FoldImport\FoldImport.csproj" />
+  </ItemGroup>
+</Project>

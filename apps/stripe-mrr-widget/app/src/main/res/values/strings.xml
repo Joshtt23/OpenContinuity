@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Stripe MRR</string>
+    <string name="widget_label">MRR</string>
+    <string name="placeholder">—</string>
+    <string name="tap_to_refresh">tap to refresh</string>
+    <string name="chart_description">MRR over the last 12 months</string>
+    <string name="widget_description">Stripe monthly recurring revenue</string>
+</resources>

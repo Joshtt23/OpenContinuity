@@ -1,0 +1,30 @@
+{
+  "name": "ios-inspired",
+  "description": "Make native One UI feel familiar to an iPhone user without replacing the launcher. Animation feel is tuned mainly in Good Lock Home Up (manual, see docs/ios-inspired-setup.md).",
+  "settings": [
+    { "namespace": "global", "key": "window_animation_scale", "value": "0.75", "purpose": "Snappier window animations. 0.5 (Pearity) can feel abrupt combined with Home Up tuning; start at 0.75 and A/B on the device", "confidence": "documented", "source": "Settings.Global.WINDOW_ANIMATION_SCALE" },
+    { "namespace": "global", "key": "transition_animation_scale", "value": "0.75", "purpose": "Snappier transitions", "confidence": "documented", "source": "Settings.Global.TRANSITION_ANIMATION_SCALE" },
+    { "namespace": "global", "key": "animator_duration_scale", "value": "0.75", "purpose": "Snappier in-app animators", "confidence": "documented", "source": "Settings.Global.ANIMATOR_DURATION_SCALE" },
+    { "namespace": "secure", "key": "doze_pulse_on_pick_up", "value": "1", "appliesTo": ["emulator", "other"], "purpose": "Raise to wake", "confidence": "source-verified", "source": "AOSP Settings.Secure; Pearity" },
+    { "namespace": "system", "key": "lift_to_wake", "value": "1", "appliesTo": ["samsung"], "purpose": "Lift to wake (Samsung key; AOSP doze_pulse_on_pick_up is ignored on One UI)", "confidence": "samsung-verified", "source": "Tab S9 FE One UI 8.5 2026-11-30: ADB write, owner confirmed lift-to-wake works" },
+    { "namespace": "system", "key": "status_bar_show_battery_percent", "value": "1", "appliesTo": ["emulator", "other"], "purpose": "Battery percentage (AOSP key)", "confidence": "source-verified", "source": "Pearity; AOSP" },
+    { "namespace": "system", "key": "display_battery_percentage", "value": "1", "appliesTo": ["samsung"], "purpose": "Battery percentage (One UI key)", "confidence": "community", "source": "Observed present on Tab S9 FE One UI 8.5 (X510XXSGEZI3), 2026-11-30" },
+    { "namespace": "global", "key": "navigation_bar_gesture_while_hidden", "value": "1", "appliesTo": ["samsung"], "purpose": "Hides the 3 buttons. NOT sufficient alone: see command gesture-navigation", "confidence": "samsung-verified", "source": "Tab S9 FE One UI 8.5 2026-11-30: ADB write hides buttons but does not enable gestures (research/samsung-one-ui/discovered-keys.md)" },
+    { "namespace": "global", "key": "navigation_bar_gesture_hint", "value": "1", "appliesTo": ["samsung"], "purpose": "Show home-indicator pill like iOS", "confidence": "community", "source": "Android Police (One UI 6.1)" },
+    { "namespace": "global", "key": "navigation_bar_gesture_detail_type", "value": "1", "appliesTo": ["samsung"], "purpose": "Swipe from sides and bottom (back from edges, home from bottom)", "confidence": "unverified", "source": "none - discover with diff-settings.ps1" }
+  ],
+  "commands": [
+    { "id": "gesture-navigation", "appliesTo": ["samsung"], "apply": "cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural", "revert": "cmd overlay disable com.android.internal.systemui.navbar.gestural", "check": "settings get secure navigation_mode", "expect": "^2$", "stateKeys": [ { "namespace": "global", "key": "navigation_bar_gesture_while_hidden" }, { "namespace": "secure", "key": "back_gesture_inset_scale_left" }, { "namespace": "secure", "key": "back_gesture_inset_scale_right" } ], "purpose": "Real swipe-gesture mode. The Samsung key alone only hides the buttons; Samsung's own Settings toggle enables this overlay, which flips navigation_mode 0 -> 2", "confidence": "community", "source": "diff of Settings > Navigation bar > Swipe gestures on Tab S9 FE One UI 8.5, 2026-11-30 (research/samsung-one-ui/discovered-keys.md). ADB reproduction not yet tested" },
+    { "id": "dark-mode-always", "apply": "cmd uimode night yes", "revert": "cmd uimode night no", "check": "cmd uimode night", "expect": "yes", "stateKeys": [ { "namespace": "secure", "key": "ui_night_mode" }, { "namespace": "secure", "key": "ui_night_mode_custom_type" } ], "purpose": "Always dark (owner preference 2026-12-01: dislikes light mode)", "confidence": "community", "source": "r/tasker; AOSP UiModeManagerService shell command" }
+  ],
+  "manual": [
+    { "id": "home-grid", "appliesTo": ["samsung"], "instruction": "Settings > Home screen > Home screen grid: 4x6 (cover) / 6x5 (main); turn off 'Add new apps to Home screen'; Apps screen sorted A-Z (closest to App Library)." },
+    { "id": "split-panels", "appliesTo": ["samsung"], "instruction": "Quick panel: One UI 8+ separate notification and Quick settings panels (swipe down left = notifications, right = controls, like iOS)." },
+    { "id": "goodlock-homeup", "appliesTo": ["samsung"], "instruction": "Good Lock > Home Up > Gesture settings > Home gesture and App open: start from docs/ios-inspired-setup.md values, A/B against the iPhone side by side." },
+    { "id": "keyboard", "appliesTo": ["samsung"], "instruction": "Samsung Keyboard > Swipe, touch and feedback: vibration on, sound off. (Stored in app prefs, not the settings provider.)" },
+    { "id": "notification-style", "appliesTo": ["samsung"], "instruction": "Settings > Notifications > Notification pop-up style: Detailed." }
+  ]
+}
+
+
+

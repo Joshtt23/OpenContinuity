@@ -1,0 +1,16 @@
+{
+  "name": "now-bar",
+  "description": "Let third-party Android 16 Live Updates (promoted ongoing notifications) appear in the One UI Now Bar, e.g. the Stripe MRR live update. Samsung otherwise limits the Now Bar to its server-side allowed-app list.",
+  "settings": [
+    {
+      "namespace": "secure",
+      "key": "enable_notification_nowbar_test",
+      "value": "1",
+      "appliesTo": ["samsung"],
+      "minSdk": 36,
+      "purpose": "Now Bar shows promoted notifications from any app (bypasses Samsung's allowed-app list), so the Stripe MRR live update can sit on the lock screen",
+      "confidence": "unverified",
+      "source": "Source-code verified 2026-12-02 on Fold8 Ultra One UI 9.0 SystemUI: SettingsHelper INDEX_DEVELOP_RON_TEST = secure 'enable_notification_nowbar_test'; NotificationEntry.isPromotedState() returns true when it is 1. Developer/test flag, side effect: any app's promotable ongoing notification can appear in the Now Bar. See research/samsung-one-ui/lockscreen-widget-allowlist-2026-12-02.md"
+    }
+  ]
+}

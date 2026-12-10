@@ -1,0 +1,19 @@
+{
+  "name": "second-screen",
+  "description": "Samsung Second Screen (Smart View's Miracast sink) on the Fold: the inner screen as a wireless extended display for Windows (Win+K), no PC driver. On the Fold the app ships the feature but leaves its activity component disabled (per-package component state, not removed from the image). See research/continuity/second-screen-fold-2026-12-03.md.",
+  "commands": [
+    {
+      "id": "smartmirroring-second-screen-activity",
+      "appliesTo": [
+        "fold"
+      ],
+      "apply": "pm enable com.samsung.android.smartmirroring/com.samsung.android.smartmirroring.player.SecondScreenActivity",
+      "revert": "pm disable com.samsung.android.smartmirroring/com.samsung.android.smartmirroring.player.SecondScreenActivity",
+      "check": "dumpsys package com.samsung.android.smartmirroring | sed -n '/enabledComponents:/,/^$/p' | grep -v disabledComponents",
+      "expect": "player\\.SecondScreenActivity",
+      "purpose": "Re-enable the Second Screen activity that Smart View disables on phones, so the Fold can act as a Windows wireless extended display (Miracast sink). Reversible: revert restores the disabled state; a factory reset also clears it. Touches no system partition, Knox or bootloader.",
+      "confidence": "blocked",
+      "source": "Fold8 Ultra, One UI 9 (smartmirroring 8.2.28.17): dumpsys shows SecondScreenActivity under disabledComponents while LabsActivity is enabled; persist.debug.wfd.enable=1. Samsung documents Second Screen for Galaxy Tabs/TriFold only (research/continuity/inner-screen-second-display-2026-12-03.md). Samsung hardware tested 2026-12-03: `pm enable` from adb shell -> SecurityException \"Shell cannot change component state ... to 1\" (shell may not change component state of non-debuggable system apps). Blocked without root; root is off-limits (AGENTS.md)."
+    }
+  ]
+}
