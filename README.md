@@ -80,6 +80,10 @@ Every feature and finding carries one of: **Documented** · **Source-verified** 
 - Humans: [docs/getting-started.md](docs/getting-started.md), then [docs/decisions/](docs/decisions/) for why things are the way they are.
 - AI coding agents (Claude Code, Codex and others): [AGENTS.md](AGENTS.md) holds the rules.
 
+## Credits
+
+This project stands on other people's work: WacOS, Apollo and Artemis, Virtual Display Driver, VCamSample, Pearity, Shizuku, OpenBubbles, BlueBubbles and many more. [THIRD-PARTY.md](THIRD-PARTY.md) credits every project we include, install, adapt or cite in research, with its license.
+
 ## License
 
 [MIT](LICENSE) © 2026 Joshua Traver. You may use, modify and share this code; keep the copyright notice. Submodules and other third-party projects keep their own licenses ([THIRD-PARTY.md](THIRD-PARTY.md)).
