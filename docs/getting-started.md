@@ -76,7 +76,16 @@ Open Companion on the phone, tap **Pair with PC** and scan the QR code shown by 
 .\scripts\build-wacos.ps1      # outputs to the submodule's git-ignored dist folder; installs nothing
 ```
 
-Keep any personal changes on a local branch inside `desktop\wacos` and never push them.
+Keep any personal changes on a local branch inside `desktop\wacos` and never push them to GitHub or any other host (the license forbids redistributing modified builds). To back them up, use a bare repo on your own PC as a local fork, and disable pushing to the upstream:
+
+```powershell
+git init --bare $env:USERPROFILE\Github\WacOS-local.git
+cd desktop\wacos
+git remote add fork $env:USERPROFILE\Github\WacOS-local.git
+git push -u fork <your-branch>
+git config remote.pushDefault fork
+git remote set-url --push origin DISABLED-do-not-publish-WacOS-mods
+```
 
 ## 7. Where things go
 

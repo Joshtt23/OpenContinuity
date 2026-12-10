@@ -16,7 +16,7 @@ OpenContinuity is public research tooling for Windows 11 + Android (Samsung Gala
 - Never commit credentials, API keys, session tokens, Apple Account data, validation data, device serials or IMEIs, phone numbers, message content, locations, tailnet names or settings dumps.
 - Owner-specific material goes in `personal/` (git-ignored): device inventories, test evidence with real data, personal layouts, branding, dated personal plans. `backups/`, `device-inventory/` and `tests/results/` contents are git-ignored for the same reason.
 - Write docs for a general reader: describe the device under test (model, One UI version), not the owner's life, accounts or other hardware.
-- Never commit WacOS code or modified WacOS builds (source-available license; see [ADR-0005](docs/decisions/0005-wacos-reference-submodule.md)). Local WacOS changes live on local branches in the `desktop/wacos` checkout and are never pushed.
+- Never commit WacOS code or modified WacOS builds (source-available license; see [ADR-0005](docs/decisions/0005-wacos-reference-submodule.md)). Local WacOS changes live on local branches in the `desktop/wacos` checkout. They may be pushed only to a bare repo on the same PC (a "local fork"), never to any hosted remote; push to `origin` stays disabled ([getting-started](docs/getting-started.md)).
 - Never commit code from SSPL (rustpush, pypush), no-license or questionable-provenance repositories. Experiments with them run outside the repo.
 
 ## Engineering rules
